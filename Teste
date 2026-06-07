@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para o meu Bombonzinho ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<section id="intro">
+
+    <h1>Oi, meu Bombonzinho ❤️</h1>
+
+    <p>Seu Abençoado preparou uma surpresa especial para você...</p>
+
+    <button id="openBtn">
+        💌 Abrir minha surpresa
+    </button>
+
+</section>
+
+<section id="content">
+
+    <div class="hero">
+        <img src="imagens/praia.jpg">
+    </div>
+
+    <section class="music">
+
+        <h2>🎵 Nossa Música</h2>
+
+        <a
+        href="https://open.spotify.com/search/redbone%20childish%20gambino"
+        target="_blank"
+        class="musicBtn">
+        ▶️ Ouvir Redbone
+        </a>
+
+    </section>
+
+    <section class="counter">
+
+        <h2>❤️ Estamos juntos há ❤️</h2>
+
+        <div id="contador"></div>
+
+    </section>
+
+    <section class="letter">
+
+        <h2>💌 Uma carta para você</h2>
+
+        <div id="typewriter"></div>
+
+    </section>
+
+    <section class="gallery">
+
+        <img src="imagens/foto1.jpg">
+        <img src="imagens/foto2.jpg">
+        <img src="imagens/foto3.jpg">
+        <img src="imagens/foto4.jpg">
+
+    </section>
+
+    <section class="ending">
+
+        <h2>❤️</h2>
+
+        <p>
+        Depois de mais de 20 anos,
+        você ainda é a minha pessoa favorita.
+        </p>
+
+        <p>
+        Eu escolheria você novamente.
+        Sem pensar duas vezes.
+        </p>
+
+        <h3>
+        Com todo o amor do mundo,
+        <br>
+        Seu Abençoado ❤️
+        </h3>
+
+    </section>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+background:#0f0f0f;
+color:white;
+overflow-x:hidden;
+}
+
+#intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+}
+
+#intro h1{
+font-family:'Dancing Script',cursive;
+font-size:3rem;
+}
+
+button{
+padding:15px 30px;
+font-size:1.1rem;
+border:none;
+border-radius:50px;
+background:#ff4f81;
+color:white;
+cursor:pointer;
+}
+
+#content{
+display:none;
+}
+
+.hero img{
+width:100%;
+height:100vh;
+object-fit:cover;
+}
+
+.music,
+.counter,
+.letter,
+.ending{
+padding:40px 25px;
+text-align:center;
+}
+
+.musicBtn{
+display:inline-block;
+padding:15px 25px;
+background:#1DB954;
+color:white;
+text-decoration:none;
+border-radius:30px;
+}
+
+#contador{
+font-size:1.4rem;
+line-height:2rem;
+}
+
+.letter{
+max-width:900px;
+margin:auto;
+}
+
+#typewriter{
+white-space:pre-line;
+line-height:2;
+font-size:1.1rem;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:10px;
+padding:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+}
+
+.ending{
+padding-bottom:100px;
+}
+
+.heart{
+position:fixed;
+color:#ff4f81;
+animation:float 8s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100px);
+opacity:0;
+}
+}const openBtn = document.getElementById("openBtn");
+const intro = document.getElementById("intro");
+const content = document.getElementById("content");
+
+openBtn.addEventListener("click",()=>{
+
+intro.style.display="none";
+content.style.display="block";
+
+});
+
+const startDate = new Date("2005-10-30T00:00:00");
+
+function updateCounter(){
+
+const now = new Date();
+
+let diff = now - startDate;
+
+let seconds = Math.floor(diff/1000);
+let minutes = Math.floor(seconds/60);
+let hours = Math.floor(minutes/60);
+let days = Math.floor(hours/24);
+
+let years = Math.floor(days/365.25);
+
+document.getElementById("contador").innerHTML=
+`
+${years} anos<br>
+${days.toLocaleString()} dias<br>
+${hours.toLocaleString()} horas<br>
+${minutes.toLocaleString()} minutos<br>
+${seconds.toLocaleString()} segundos
+`;
+
+}
+
+setInterval(updateCounter,1000);
+
+const letter = `
+Oi, meu Bombonzinho! ❤️
+
+Antes de tudo, preciso dizer uma coisa...
+
+Se você chegou até aqui escaneando um QR Code, significa que além de linda você também é oficialmente uma especialista em tecnologia. Estou muito orgulhoso. 😌
+
+Mas agora falando sério...
+
+Desde 30 de outubro de 2005 você vem ocupando um espaço no meu coração que, sinceramente, já virou proprietária e nem paga aluguel.
+
+Você me chama de Abençoado.
+
+E depois de todos esses anos, olhando para nossa história, eu tenho que admitir que você está certa.
+
+Sou abençoado por dividir a vida com alguém que esteve presente em tantos momentos importantes.
+
+Olho para nossas fotos e percebo uma coisa engraçada:
+
+Nós mudamos de cabelo.
+Mudamos de roupas.
+Mudamos de endereço.
+Mudamos de rotina.
+
+Mas tem uma coisa que nunca mudou.
+
+O jeito que eu sorrio quando estou com você.
+
+E olha que depois de tantos anos você já teve inúmeras oportunidades para me trocar. 😅
+
+Obrigado por cada conversa.
+Obrigado por cada abraço.
+Obrigado por cada sonho que construímos juntos.
+
+Você é minha companheira, minha melhor amiga, minha parceira de aventuras e, sem dúvida alguma, o Bombonzinho mais gostoso que existe.
+
+Enquanto você lê esta carta, aquele contador continua andando.
+
+Os segundos passam.
+Os minutos passam.
+Os anos passam.
+
+Mas uma coisa continua exatamente igual:
+
+A felicidade que eu sinto por ter você comigo.
+
+Eu escolheria você novamente.
+
+Sem pensar duas vezes.
+
+Feliz Dia dos Namorados, meu Bombonzinho.
+
+Com todo o amor do mundo,
+
+Seu Abençoado ❤️
+`;
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < letter.length){
+
+document.getElementById("typewriter").innerHTML += letter.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,35);
+
+}
+
+}
+
+setTimeout(typeWriter,1000);
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=
+(Math.random()*20+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+}
+
+setInterval(createHeart,600);
